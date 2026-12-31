@@ -1,51 +1,121 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-mood="morning" data-reduced-motion="false">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>鄭育承｜個人作品集</title>
   <meta name="description" content="鄭育承｜個人作品集 — 這是一個放上我個人作品的網站，我大部分做的都是和AI相關的協作。">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d9cdf6'/%3E%3Cstop offset='100%25' stop-color='%238e7cc3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3E%E9%84%AD%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e2d8f8'/%3E%3Cstop offset='100%25' stop-color='%238e7cc3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3E%E9%84%AD%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
+  <!-- 全域視覺特效層 -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="click-spark-canvas" class="overlay-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="overlay-canvas" aria-hidden="true"></canvas>
+
+  <div id="fluid-cursor" class="fluid-cursor" aria-hidden="true">
+    <span class="cursor-label"></span>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 頂部毛玻璃導覽列 -->
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand">鄭育承</a>
+      <a href="#top" class="brand magnetic" data-strength="0.18" data-cursor="首頁">鄭育承</a>
       <nav class="site-nav" aria-label="主導覽">
         <a href="#about">關於</a>
         <a href="#skills">技能</a>
         <a href="#works">作品</a>
+        <a href="#lab">實驗室</a>
         <a href="#contact">聯絡</a>
       </nav>
+      <button type="button" id="open-cmd-btn" class="cmd-trigger magnetic" data-strength="0.16" data-cursor="指令" aria-label="開啟快速指令面板">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span class="cmd-trigger-text">指令</span>
+        <kbd>⌘K</kbd>
+      </button>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow--three" aria-hidden="true"></div>
+    <!-- Hero 區 -->
+    <section class="hero" id="top">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-fade" aria-hidden="true"></div>
 
       <div class="container hero-inner">
-        <div class="avatar" aria-hidden="true">
-          <span>鄭</span>
+        <!-- 軌道光環磁吸頭像 -->
+        <div class="avatar-orbit-wrap" aria-label="鄭育承頭像徽章">
+          <div class="orbit-ring orbit-ring--outer" aria-hidden="true">
+            <span class="orbit-dot orbit-dot--a"></span>
+            <span class="orbit-dot orbit-dot--b"></span>
+          </div>
+          <div class="orbit-ring orbit-ring--inner" aria-hidden="true">
+            <span class="orbit-dot orbit-dot--c"></span>
+          </div>
+          <button type="button" id="hero-avatar" class="avatar-core magnetic" data-strength="0.28" data-cursor="點我" aria-label="鄭育承頭像，點擊產生波紋星火">
+            <span>鄭</span>
+          </button>
         </div>
 
-        <p class="eyebrow-pill">AI 協作 · 個人作品集</p>
-        <h1 class="hero-title">鄭育承</h1>
-        <p class="hero-intro">這是一個放上我個人作品的網站，我大部分做的都是和AI相關的協作。</p>
-
-        <div class="hero-actions">
-          <a href="#works" class="btn btn-primary">查看作品</a>
-          <a href="#contact" class="btn btn-secondary">聯絡方式</a>
+        <!-- 輪播微光小標 -->
+        <div class="eyebrow-row" aria-label="身份標籤">
+          <span class="shiny-prefix">AI 協作</span>
+          <span class="eyebrow-sep" aria-hidden="true">·</span>
+          <span class="word-rotate-wrap">
+            <span id="word-rotate" class="word-rotate">個人作品集</span>
+          </span>
         </div>
+
+        <!-- 動態解碼主標題 -->
+        <h1 id="hero-title" class="hero-title" data-text="鄭育承" data-cursor="解碼" tabindex="0" aria-label="鄭育承">鄭育承</h1>
+
+        <!-- 自我介紹原文 -->
+        <p class="hero-intro reveal-hero">這是一個放上我個人作品的網站，我大部分做的都是和AI相關的協作。</p>
+
+        <!-- 磁吸按鈕組 -->
+        <div class="hero-actions reveal-hero">
+          <a href="#lab" class="btn btn-primary btn-beam magnetic" data-strength="0.22" data-cursor="去玩">
+            <span>探索互動實驗室</span>
+          </a>
+          <a href="#works" class="btn btn-secondary magnetic" data-strength="0.2" data-cursor="作品">
+            <span>查看作品</span>
+          </a>
+          <a href="#contact" class="btn btn-secondary magnetic" data-strength="0.2" data-cursor="聯絡">
+            <span>聯絡方式</span>
+          </a>
+        </div>
+
+        <!-- Hero 著色器切換列 -->
+        <div class="shader-switch" id="hero-mode-switch" role="group" aria-label="切換背景光影模式">
+          <span class="shader-switch-pill" aria-hidden="true"></span>
+          <button type="button" class="shader-btn is-active" data-hero-mode="silk" aria-pressed="true">絲綢光浪</button>
+          <button type="button" class="shader-btn" data-hero-mode="iridescence" aria-pressed="false">流體虹彩</button>
+          <button type="button" class="shader-btn" data-hero-mode="magnet" aria-pressed="false">引力磁場</button>
+        </div>
+
+        <p class="hero-hint" aria-hidden="true">移動滑鼠攪動背景 · 點擊擴散光波 · 按 <kbd>⌘K</kbd> 展開控制台</p>
       </div>
     </section>
 
+    <!-- 捲動速度感應跑馬燈 -->
+    <div class="velocity-marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span>AI COLLABORATION · INTERACTIVE LAB · CREATIVE CODING · 鄭育承 · MOTION EXPERIMENTS ·</span>
+        <span>AI COLLABORATION · INTERACTIVE LAB · CREATIVE CODING · 鄭育承 · MOTION EXPERIMENTS ·</span>
+        <span>AI COLLABORATION · INTERACTIVE LAB · CREATIVE CODING · 鄭育承 · MOTION EXPERIMENTS ·</span>
+      </div>
+    </div>
+
+    <!-- #about 關於我 -->
     <section class="section reveal" id="about">
       <div class="container">
         <div class="section-heading">
@@ -53,18 +123,45 @@
           <h2 class="section-title">關於我</h2>
         </div>
 
-        <div class="placeholder-card">
-          <div class="placeholder-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="4"></circle>
-              <path d="M5 20a7 7 0 0 1 14 0"></path>
+        <div class="spotlight-card about-card" data-cursor="預覽">
+          <div class="beam-stage" aria-hidden="true">
+            <svg class="beam-svg" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="beamGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#cfc3f0" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#8e7cc3" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#d8c3f7" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="beamGradB" x1="100%" y1="0%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#cfc3f0" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#b49be8" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#e7ddf9" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- 基礎弧線 -->
+              <path d="M84 55 C160 12, 260 12, 336 55" stroke="rgba(142,124,195,0.22)" stroke-width="1.8"/>
+              <path d="M84 55 C160 98, 260 98, 336 55" stroke="rgba(142,124,195,0.18)" stroke-width="1.8"/>
+              <!-- 流動光束 -->
+              <path class="beam-flow beam-flow--fwd" d="M84 55 C160 12, 260 12, 336 55" stroke="url(#beamGradA)" stroke-width="2.6" stroke-linecap="round"/>
+              <path class="beam-flow beam-flow--rev" d="M84 55 C160 98, 260 98, 336 55" stroke="url(#beamGradB)" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
+            <div class="beam-node beam-node--left">
+              <span>鄭</span>
+            </div>
+            <div class="beam-node-center">
+              <span class="beam-pulse-dot"></span>
+            </div>
+            <div class="beam-node beam-node--right">
+              <span>AI</span>
+            </div>
           </div>
           <p class="placeholder-text">即將更新</p>
+          <p class="placeholder-sub">人機協作流光連線預覽 · 個人簡介待填入</p>
         </div>
       </div>
     </section>
 
+    <!-- #skills 技能 -->
     <section class="section section--tinted reveal" id="skills">
       <div class="container">
         <div class="section-heading">
@@ -72,61 +169,283 @@
           <h2 class="section-title">技能</h2>
         </div>
 
-        <div class="placeholder-card">
-          <div class="placeholder-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
-              <path d="M19 16l.8 1.9L21.7 19l-1.9.8L19 21.7l-.8-1.9L16.3 19l1.9-.8L19 16z"></path>
-            </svg>
+        <div class="skills-split">
+          <div class="spotlight-card skills-cloud-card" id="skills-cloud-wrap" data-cursor="拖曳">
+            <canvas id="skills-cloud-canvas" class="skills-cloud-canvas" aria-label="可拖曳旋轉的 3D 關鍵字球體雲"></canvas>
+            <span class="widget-hint">拖曳旋轉 3D 球體雲</span>
           </div>
-          <p class="placeholder-text">即將更新</p>
+
+          <div class="spotlight-card skills-placeholder-card" data-cursor="預覽">
+            <div class="placeholder-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+                <path d="M19 16l.8 1.9L21.7 19l-1.9.8L19 21.7l-.8-1.9L16.3 19l1.9-.8L19 16z"></path>
+              </svg>
+            </div>
+            <p class="placeholder-text">即將更新</p>
+            <p class="placeholder-sub">左側為 3D 互動球體預覽 · 技能清單待填入</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- #works 作品 -->
     <section class="section reveal" id="works">
       <div class="container">
         <div class="section-heading">
           <span class="section-label">WORKS</span>
           <h2 class="section-title">作品</h2>
+          <p class="section-desc">滑鼠懸停感受 3D 傾斜與珍珠反光，點擊卡片翻面</p>
         </div>
 
         <div class="works-grid">
-          <article class="work-card">
-            <div class="work-thumb work-thumb--one" aria-hidden="true"></div>
-            <div class="work-body">
-              <h3 class="work-title">作品 01</h3>
-              <p class="work-status">即將更新</p>
+          <!-- 作品 01 -->
+          <div class="work-card-3d" data-slot="01" data-cursor="翻面" role="button" tabindex="0" aria-pressed="false" aria-label="作品 01，點擊翻面查看資訊">
+            <div class="work-card-inner">
+              <div class="work-face work-face--front">
+                <span class="holo-glare" aria-hidden="true"></span>
+                <div class="work-thumb work-thumb--one" aria-hidden="true">
+                  <div class="thumb-blob thumb-blob--a"></div>
+                  <div class="thumb-blob thumb-blob--b"></div>
+                  <span class="thumb-index">01</span>
+                </div>
+                <div class="work-body">
+                  <h3 class="work-title">作品 01</h3>
+                  <p class="work-status">即將更新</p>
+                  <span class="work-flip-tip">點擊翻面</span>
+                </div>
+              </div>
+              <div class="work-face work-face--back">
+                <span class="back-slot-tag">SLOT 01</span>
+                <p class="back-title">即將更新 · 敬請期待</p>
+                <p class="back-desc">此欄位已為 AI 協作作品預留</p>
+                <span class="flip-back-pill">返回正面</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 作品 02 -->
+          <div class="work-card-3d" data-slot="02" data-cursor="翻面" role="button" tabindex="0" aria-pressed="false" aria-label="作品 02，點擊翻面查看資訊">
+            <div class="work-card-inner">
+              <div class="work-face work-face--front">
+                <span class="holo-glare" aria-hidden="true"></span>
+                <div class="work-thumb work-thumb--two" aria-hidden="true">
+                  <div class="thumb-ring thumb-ring--a"></div>
+                  <div class="thumb-ring thumb-ring--b"></div>
+                  <div class="thumb-ring thumb-ring--c"></div>
+                  <span class="thumb-index">02</span>
+                </div>
+                <div class="work-body">
+                  <h3 class="work-title">作品 02</h3>
+                  <p class="work-status">即將更新</p>
+                  <span class="work-flip-tip">點擊翻面</span>
+                </div>
+              </div>
+              <div class="work-face work-face--back">
+                <span class="back-slot-tag">SLOT 02</span>
+                <p class="back-title">即將更新 · 敬請期待</p>
+                <p class="back-desc">此欄位已為 AI 協作作品預留</p>
+                <span class="flip-back-pill">返回正面</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 作品 03 -->
+          <div class="work-card-3d" data-slot="03" data-cursor="翻面" role="button" tabindex="0" aria-pressed="false" aria-label="作品 03，點擊翻面查看資訊">
+            <div class="work-card-inner">
+              <div class="work-face work-face--front">
+                <span class="holo-glare" aria-hidden="true"></span>
+                <div class="work-thumb work-thumb--three" aria-hidden="true">
+                  <div class="thumb-prism thumb-prism--a"></div>
+                  <div class="thumb-prism thumb-prism--b"></div>
+                  <span class="thumb-index">03</span>
+                </div>
+                <div class="work-body">
+                  <h3 class="work-title">作品 03</h3>
+                  <p class="work-status">即將更新</p>
+                  <span class="work-flip-tip">點擊翻面</span>
+                </div>
+              </div>
+              <div class="work-face work-face--back">
+                <span class="back-slot-tag">SLOT 03</span>
+                <p class="back-title">即將更新 · 敬請期待</p>
+                <p class="back-desc">此欄位已為 AI 協作作品預留</p>
+                <span class="flip-back-pill">返回正面</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- #lab 互動實驗室 -->
+    <section class="section section--tinted lab-section reveal" id="lab">
+      <div class="container container--wide">
+        <div class="section-heading">
+          <span class="section-label">EXPERIMENTS</span>
+          <h2 class="section-title">互動實驗室</h2>
+          <p class="section-desc">收集自 GitHub 與 YouTube 靈感的動態微互動，歡迎隨意滑動、拖曳與點擊</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- 01 流體力學粒子場 (寬卡) -->
+          <article class="spotlight-card lab-card lab-card--wide">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-num">01</span>
+                <h3 class="lab-title">流體力學粒子場</h3>
+              </div>
+              <button type="button" id="lab-fluid-reset" class="mini-btn">重設粒子</button>
+            </div>
+            <div class="lab-stage lab-stage--fluid" data-cursor="攪動">
+              <canvas id="lab-fluid-canvas" class="lab-canvas" aria-label="互動流體粒子畫布"></canvas>
+              <span class="stage-tip">滑動攪動流體 · 點擊產生衝擊波</span>
             </div>
           </article>
 
-          <article class="work-card">
-            <div class="work-thumb work-thumb--two" aria-hidden="true"></div>
-            <div class="work-body">
-              <h3 class="work-title">作品 02</h3>
-              <p class="work-status">即將更新</p>
+          <!-- 02 引力磁場針陣 -->
+          <article class="spotlight-card lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-num">02</span>
+                <h3 class="lab-title">引力磁場針陣</h3>
+              </div>
+              <span class="lab-chip">Magnet</span>
+            </div>
+            <div class="lab-stage lab-stage--magnet" data-cursor="磁吸">
+              <div id="lab-magnet-grid" class="magnet-grid" aria-label="磁場指針陣列"></div>
             </div>
           </article>
 
-          <article class="work-card">
-            <div class="work-thumb work-thumb--three" aria-hidden="true"></div>
-            <div class="work-body">
-              <h3 class="work-title">作品 03</h3>
-              <p class="work-status">即將更新</p>
+          <!-- 03 液態玻璃泡泡 -->
+          <article class="spotlight-card lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-num">03</span>
+                <h3 class="lab-title">液態玻璃泡泡</h3>
+              </div>
+              <span class="lab-chip">Gooey</span>
+            </div>
+            <div class="lab-stage lab-stage--gooey" id="lab-gooey" data-cursor="融合">
+              <!-- SVG Gooey Metaballs 濾鏡 -->
+              <svg class="svg-defs" aria-hidden="true" focusable="false">
+                <defs>
+                  <filter id="gooey-filter">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+                    <feBlend in="SourceGraphic" in2="goo"/>
+                  </filter>
+                </defs>
+              </svg>
+              <div class="gooey-layer" aria-hidden="true">
+                <span class="goo-blob goo-blob--1"></span>
+                <span class="goo-blob goo-blob--2"></span>
+                <span class="goo-blob goo-blob--3"></span>
+                <span class="goo-blob goo-blob--4"></span>
+                <span class="goo-blob goo-blob--pointer" id="lab-gooey-pointer"></span>
+              </div>
+              <span class="stage-tip">滑動指標吸引並融合液滴</span>
+            </div>
+          </article>
+
+          <!-- 04 物理重力球池 -->
+          <article class="spotlight-card lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-num">04</span>
+                <h3 class="lab-title">物理重力球池</h3>
+              </div>
+              <div class="lab-btn-group">
+                <span id="lab-ballpit-count" class="lab-count" aria-live="polite">12</span>
+                <button type="button" id="lab-ballpit-shake" class="mini-btn">搖晃</button>
+                <button type="button" id="lab-ballpit-reset" class="mini-btn">重設</button>
+              </div>
+            </div>
+            <div class="lab-stage lab-stage--ballpit" data-cursor="撥動">
+              <canvas id="lab-ballpit-canvas" class="lab-canvas" aria-label="物理重力玻璃球池"></canvas>
+              <span class="stage-tip">點擊新增玻璃球 · 滑動彈飛</span>
+            </div>
+          </article>
+
+          <!-- 05 彈性字浪與解碼 -->
+          <article class="spotlight-card lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-num">05</span>
+                <h3 class="lab-title">彈性字浪與解碼</h3>
+              </div>
+              <button type="button" id="lab-typo-cycle" class="mini-btn">解碼切換</button>
+            </div>
+            <div class="lab-stage lab-stage--typo" id="lab-typo" data-cursor="滑過">
+              <p id="lab-typo-text" class="typo-wave" data-phrase="AI × CREATIVE LAB"></p>
+              <span class="stage-tip">滑動經過文字產生波浪律動</span>
+            </div>
+          </article>
+
+          <!-- 06 物理微互動控制組 (全寬卡) -->
+          <article class="spotlight-card lab-card lab-card--full">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-num">06</span>
+                <h3 class="lab-title">物理微互動控制組</h3>
+              </div>
+              <span class="lab-chip">Tactile</span>
+            </div>
+            <div class="micro-grid" id="lab-micro">
+              <!-- 長按充能 -->
+              <div class="micro-item">
+                <button type="button" id="hold-confetti-btn" class="hold-btn" data-cursor="長按" aria-label="長按 0.8 秒施放淡紫珍珠紙花">
+                  <svg class="hold-ring" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="hold-ring-track" cx="50" cy="50" r="44"></circle>
+                    <circle class="hold-ring-progress" cx="50" cy="50" r="44"></circle>
+                  </svg>
+                  <span class="hold-btn-core">
+                    <span class="hold-btn-title">長按充能</span>
+                    <span class="hold-btn-sub">放紙花</span>
+                  </span>
+                </button>
+              </div>
+
+              <!-- 果凍氛圍開關 -->
+              <div class="micro-item">
+                <button type="button" id="mood-switch" class="squish-switch" role="switch" aria-checked="false" data-cursor="切換" aria-label="切換晨霧淡紫與暮光薰衣草氛圍">
+                  <span class="squish-track">
+                    <span class="squish-thumb"></span>
+                  </span>
+                </button>
+                <div class="micro-meta">
+                  <strong id="mood-label">晨霧淡紫</strong>
+                  <span>果凍氛圍開關</span>
+                </div>
+              </div>
+
+              <!-- 漣漪觸控板 -->
+              <button type="button" id="ripple-pad" class="ripple-pad" data-cursor="點擊" aria-label="漣漪觸控板，點擊綻放水波">
+                <span class="ripple-pad-label">漣漪觸控板</span>
+                <span class="ripple-pad-sub">點擊任意處擴散光波</span>
+              </button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--tinted reveal" id="contact">
+    <!-- #contact 聯絡 -->
+    <section class="section contact-section reveal" id="contact">
+      <div class="contact-ripples" aria-hidden="true">
+        <span class="c-ring c-ring--1"></span>
+        <span class="c-ring c-ring--2"></span>
+        <span class="c-ring c-ring--3"></span>
+        <span class="c-ring c-ring--4"></span>
+      </div>
+
       <div class="container">
         <div class="section-heading">
           <span class="section-label">CONTACT</span>
           <h2 class="section-title">聯絡</h2>
         </div>
 
-        <div class="placeholder-card">
+        <div class="spotlight-card contact-card" data-cursor="預覽">
           <div class="placeholder-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="5" width="18" height="14" rx="3"></rect>
@@ -134,39 +453,75 @@
             </svg>
           </div>
           <p class="placeholder-text">即將更新</p>
+          <p class="placeholder-sub">社群與聯絡方式待填入</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p>© 2026 鄭育承</p>
+      <button type="button" id="footer-cmd-btn" class="footer-cmd-btn">按 <kbd>⌘K</kbd> 開啟快速指令面板</button>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var reveals = document.querySelectorAll('.reveal');
-      if (!reveals.length) return;
+  <!-- 底部懸浮 macOS Dock -->
+  <nav id="floating-dock" class="floating-dock" aria-label="懸浮快捷導覽">
+    <a href="#top" class="dock-item" data-label="首頁" aria-label="首頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+    </a>
+    <a href="#about" class="dock-item" data-label="關於" aria-label="關於我">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+    </a>
+    <a href="#skills" class="dock-item" data-label="技能" aria-label="技能">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path></svg>
+    </a>
+    <a href="#works" class="dock-item" data-label="作品" aria-label="作品">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M3 10h18"></path></svg>
+    </a>
+    <a href="#lab" class="dock-item" data-label="實驗室" aria-label="互動實驗室">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6l-4.8 8.4A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-3.1L14 9V3"></path></svg>
+    </a>
+    <a href="#contact" class="dock-item" data-label="聯絡" aria-label="聯絡">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M4 7l8 6 8-6"></path></svg>
+    </a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" id="dock-cmd-btn" class="dock-item" data-label="指令 ⌘K" aria-label="開啟指令面板">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    </button>
+    <button type="button" id="dock-shader-btn" class="dock-item" data-label="切換光影" aria-label="切換背景光影模式">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    </button>
+    <button type="button" id="dock-confetti-btn" class="dock-item" data-label="放紙花" aria-label="施放淡紫珍珠紙花">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3L2 22l10.7-3.79"></path><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"></path><path d="M11 7c1.5 1.5 4.5 4.5 6 6"></path></svg>
+    </button>
+  </nav>
 
-      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        reveals.forEach(function (el) { el.classList.add('is-visible'); });
-        return;
-      }
+  <!-- Spotlight 指令面板 Modal -->
+  <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-title" aria-hidden="true">
+    <div class="cmd-backdrop" data-cmd-close="true"></div>
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <label id="cmd-title" for="cmd-input" class="sr-only">快速指令搜尋</label>
+        <input type="text" id="cmd-input" placeholder="搜尋區塊、背景光影、動態實驗或特效…" autocomplete="off" spellcheck="false">
+        <button type="button" id="cmd-close-btn" class="cmd-esc" aria-label="關閉指令面板">ESC</button>
+      </div>
+      <div id="cmd-list" class="cmd-list" role="listbox" aria-label="指令列表"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> 選擇</span>
+        <span><kbd>↵</kbd> 執行</span>
+        <span><kbd>ESC</kbd> 關閉</span>
+      </div>
+    </div>
+  </div>
 
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
-
-      reveals.forEach(function (el) { observer.observe(el); });
-    })();
-  </script>
+  <script src="js/shaders.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/lab.js" defer></script>
 </body>
 </html>
